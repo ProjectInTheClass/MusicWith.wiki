@@ -1,3 +1,4 @@
+## 소개
 현재 Playlist 의 Track 정보를 나타내는 View
 
 ## 기능
