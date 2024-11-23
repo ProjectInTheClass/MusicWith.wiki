@@ -49,7 +49,7 @@ MusicWith는 음악을 들으며 감상을 나누는 플랫폼입니다.
     └── SpotifyAPI.swift
 ```
 - MainView, Main/xxx: 메인 화면 및 그 아래의 네비게이션 구조에 대한 View 입니다.
-1. PlaylistView  : 아래의 내비게이션을 통해서 해당되는 Playlist 내의 Track 을 보여주는 View 입니다. 
+1. [PlaylistView](https://github.com/ProjectInTheClass/MusicWith/wiki/PlaylistView)  : 아래의 내비게이션을 통해서 해당되는 Playlist 내의 Track 을 보여주는 View 입니다. 
 2. PlaylistsView : 현재 user 의 Spotify 계정에 존재하는 Playlist 들을 보여주는 View 입니다. 
 3. RecommendView : Spotify 에서 추천하고 있는 Playlist 들을 보여주는 View 입니다.
 4. SearchView    : 입력한 검색어를 Spotify 에 전달 후 해당하는 Track 들을 보여주는 View 입니다.
