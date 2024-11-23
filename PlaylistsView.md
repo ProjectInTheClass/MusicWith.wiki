@@ -1,3 +1,4 @@
+## 소개
 현재 User 의 Spotify 계정에 존재하는 Playlists 들을 보여주는 View
 
 ## 기능
