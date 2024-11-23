@@ -1,3 +1,4 @@
+## 소개
 현재 Spotify 에서 추천하는 Playlist 들을 보여주는 View
 
 ## 기능
