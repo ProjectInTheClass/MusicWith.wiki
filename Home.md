@@ -59,20 +59,66 @@ MusicWith는 음악을 들으며 감상을 나누는 플랫폼입니다.
 - Util/SpotifyAPI, Util/Spotify/xxx: Spotify API를 사용해 필요한 정보를 가져옵니다.
 
 ### 서버
+#### login용 일회용 code 획득
+```mermaid
+sequenceDiagram
+    participant User as 사용자
+    participant App as 앱
+    participant Server as 서버
+    participant Spotify as Spotify
+
+    App->>Server: 1. GET: 로그인 요청<br/>(http://localhost:8000/login)
+    Server->>Spotify: 2. 리다이렉트 [인증 요청]<br/>(https://accounts.spotify.com/authorize)
+    Spotify->>User: 3. 권한 요청 화면 표시
+    User->>Spotify: 4. 권한 승인
+    Spotify->>Server: 5. GET: 일회용 code 전달<br/>(http://localhost:8000/callback)
+    Server->>App: 6. 리다이렉트 [일회용 code 전달]<br/>(com.kimhappy.musicwith://callback)
+```
+
+#### Spotify Access Token 획득
 ```mermaid
 sequenceDiagram
     participant App as 앱
     participant Server as 서버
     participant Spotify as Spotify
 
-    App->>Server: 1. 로그인 요청<br/>(http://localhost:8000/login)
-    Server->>Spotify: 2. 리다이렉트 [인증 요청]<br/>(https://accounts.spotify.com/authorize)
-    Spotify->>App: 3. 권한 요청 화면 표시
-    App->>Spotify: 4. 권한 승인
-    Spotify->>Server: 5. code 전달<br/>(http://localhost:8000/callback)
-    Server->>Spotify: 6. POST [토큰 요청]<br/>(https://accounts.spotify.com/api/token)
-    Spotify->>Server: 7. 응답 [access_token, refresh_token]
-    Server->>App: 8. 리다이렉트 [access_token, refresh_token]<br/>(com.kimhappy.musicwith://callback)
+    App->>Server: 1. POST: 일회용 code로 Session ID, Access Token 요청
+    Server->>Spotify: 2. POST [토큰 요청]<br/>(https://accounts.spotify.com/api/token)
+    Spotify->>Server: 3. 응답 [Access Token, Refresh Token]
+    note over Server: 4. Session ID 발급 (24시간 후 만료)<br/> 및 Refresh Token 저장
+    Server->>App: 5. 응답 [Access Token, Session ID 전달]
 ```
-- `/login`: 앱에서 로그인을 위해 접근하는 엔드포인트 입니다.
-- `/callback`: Spotify에서 access_token과 refresh_token을 제공하는 엔드포인트 입니다.
+
+#### Spotify Access Token 리프레쉬
+```mermaid
+sequenceDiagram
+    participant App as 앱
+    participant Server as 서버
+    participant Spotify as Spotify
+
+    App->>Server: 1. POST: Session ID로 Access Token 요청
+    note over Server: 2. Session ID 검증 
+    Server->>Spotify: 3. POST [토큰 요청]<br/>(https://accounts.spotify.com/api/token)
+    Spotify->>Server: 4. 응답 [Access Token, Refresh Token (선택적)]
+    note over Server: 5. Session ID 연장<br/> 및 Refresh Token 저장 (선택적)
+    Server->>App: 6. 응답 [Access Token 전달]
+```
+
+#### WebSocket 실시간 댓글
+```mermaid
+sequenceDiagram
+    participant User1 as 유저1
+    participant Server as 서버
+    participant User2 as 유저2
+
+    note over User1: Session ID로 댓글 창에 접속<br/>(ws://127.0.0.1:8000/chat/<track_id>)
+    User1<<->>Server: 현재 접속중인 유저 목록 및 댓글 목록 요청, 응답
+    note over User2: Session ID로 댓글 창에 접속<br/>(ws://127.0.0.1:8000/chat/<track_id>)
+    User2<<->>Server: 현재 접속중인 유저 목록 및 댓글 목록 요청, 응답
+    User1->>Server: 댓글 또는 대댓글 추가
+    note over Server: Chat ID 발급
+    Server->>User1: 댓글 Broadcast
+    Server->>User2: 댓글 Broadcast
+```
+
+#### 가사
