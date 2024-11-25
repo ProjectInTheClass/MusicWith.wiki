@@ -1,5 +1,5 @@
 ## 소개
-현재 재생 중인 Track의 Server Chatting 을 보여주는 View
+현재 재생 중인 Track 의 Server Chatting 을 보여주는 View
 
 ## 기능
 - ControlView 를 통해서 접근 가능합니다.
