@@ -54,11 +54,19 @@ MusicWith는 음악을 들으며 감상을 나누는 플랫폼입니다.
 4. [SearchView](https://github.com/ProjectInTheClass/MusicWith/wiki/SearchView)    : 입력한 검색어를 Spotify 에 전달 후 해당하는 Track 들을 보여주는 View 입니다.
  
 - ControlView, Control/xxx: 음악을 재생할 때 표시되는 Bottom Sheet Modal 및 그 아래의 네비게이션 구조에 대한 View 입니다.
-1. [ChatView.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/ChatView)   : 현재 재생 중인 Track 에 대한 Server Chatting 들을 입력 및 확인할 수 있는 View 입니다.
-2. [ControlCoreView.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/ControlCoreView)  : 현재 재생 중인 Track 의 Track Name, Track Artist, Track image 를 보여주고, Track 의 Play State 를 조정할 수 있는 View 입니다. Play State 의 조정에는 "이전 곡, 정지, 재생, 다음 곡, Progress Bar 이동" 이 포함됩니다.
+1. [ChatView.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/ChatView)   : 현재 재생 중인 Track 에 대한 Server Chatting 들을 입력 및 확인할 수 있는 View 입니다. Server Chatting 에는 "확인, 전송, 답장, 삭제" 기능이 포함됩니다.
+2. [ControlCoreView.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/ControlCoreView)  : 현재 재생 중인 Track 의 Track Name, Track Artist, Track image 를 보여주고, Track 의 재생 상태를 조정할 수 있는 View 입니다. Play State 의 조정에는 "이전 곡, 정지, 재생, 다음 곡, Progress Bar 이동" 이 포함됩니다.
 3. [LyricsView.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/LyricsView)  : 현재 재생 중인 Track 의 Lyrics 를 보여주는 View 입니다.
+
 - State/xxx: 재생 상태와 인증 상태 (token) 를 관리하는 ObservableObject 입니다.
+1. [ControlState.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/ControlState)
+2. [PlayState.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/PlayState)
+3. [SpotifyAuthState.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/SpotifyAuthState)
+
 - Util/SpotifyAPI, Util/Spotify/xxx: Spotify API를 사용해 필요한 정보를 가져옵니다.
+- Util/xxx: 앱의 동작을 위해 구현한 기능들입니다.
+1. [Chat.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/Chat)
+
 
 ### 서버
 #### login용 일회용 code 획득
