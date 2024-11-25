@@ -59,13 +59,9 @@ MusicWith는 음악을 들으며 감상을 나누는 플랫폼입니다.
 3. [LyricsView.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/LyricsView)  : 현재 재생 중인 Track 의 Lyrics 를 보여주는 View 입니다.
 
 - State/xxx: 재생 상태와 인증 상태 (token) 를 관리하는 ObservableObject 입니다.
-1. [ControlState.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/ControlState)
-2. [PlayState.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/PlayState)
-3. [SpotifyAuthState.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/SpotifyAuthState)
-
 - Util/SpotifyAPI, Util/Spotify/xxx: Spotify API를 사용해 필요한 정보를 가져옵니다.
 - Util/xxx: 앱의 동작을 위해 구현한 기능들입니다.
-1. [Chat.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/Chat)
+1. [Chat.swift](https://github.com/ProjectInTheClass/MusicWith/wiki/Chat) : Chatting 정보를 표현하는 Structure 입니다.
 
 
 ### 서버
