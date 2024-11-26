@@ -93,6 +93,7 @@ sequenceDiagram
     Spotify->>Server: 3. 응답 [Access Token, Refresh Token]
     note over Server: 4. Session ID 발급 (24시간 후 만료)<br/> 및 Refresh Token 저장
     Server->>App: 5. 응답 [Access Token, Session ID 전달]
+    note over App: 6. Key Chain에 Access Token, Session ID 저장
 ```
 
 #### Spotify Access Token 리프레쉬
@@ -108,6 +109,7 @@ sequenceDiagram
     Spotify->>Server: 4. 응답 [Access Token, Refresh Token (선택적)]
     note over Server: 5. Session ID 연장<br/> 및 Refresh Token 저장 (선택적)
     Server->>App: 6. 응답 [Access Token 전달]
+    note over App: 7. Key Chain에 Access Token 저장
 ```
 
 #### WebSocket 실시간 댓글
